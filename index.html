@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>राजकीय उच्च माध्यमिक विद्यालय, मानुका (हनुमानगढ़, राजस्थान)</title>
+  <style>
+    :root {
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #d88c28;
+      --bg: #f6f8f7;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #5c6672;
+      --border: #e2e8e4;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Devanagari", "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header / Banner */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .staff-count {
+      font-size: 0.95rem;
+      color: var(--muted);
+      background: #e9f2ed;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Staff Grid */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .staff-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background-color: #eef2f0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #eef2f0;
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .staff-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .staff-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .staff-role {
+      font-size: 0.92rem;
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+      padding: 1.35rem 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="badge">विद्यालय परिचय एवं स्टाफ़ सूची</div>
+      <h1>राजकीय उच्च माध्यमिक विद्यालय, मानुका</h1>
+      <p>हनुमानगढ़, राजस्थान</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <h2>हमारे विद्यालय का स्टाफ़</h2>
+      <span class="staff-count" id="staffCount">कुल सदस्य: 18</span>
+    </div>
+
+    <div class="staff-grid" id="staffGrid"></div>
+  </main>
+
+  <footer>
+    राजकीय उच्च माध्यमिक विद्यालय, मानुका (हनुमानगढ़, राजस्थान) — आधिकारिक स्टाफ़ विवरणिका
+  </footer>
+
+  <script>
+    /* =========================================================================
+       आसान डेटा ब्लॉक (STAFF_DATA)
+       यहाँ आप किसी भी सदस्य का पद (role), नाम (name) या फ़ोटो फ़ाइल (photo)
+       आसानी से बदल सकते हैं।
+       ========================================================================= */
+    const STAFF_DATA = [
+      { id: 1,  role: "प्रधानाचार्य",        name: "पवन पारिक",               photo: "1000023017_2.jpg" },
+      { id: 2,  role: "उप-प्रधानाचार्य",     name: "rajender Pargar lecturer", photo: "1000023018_2.jpg" },
+      { id: 3,  role: "उप-प्रधानाचार्य",     name: "sarita raghav",            photo: "1000023034_2.jpg" },
+      { id: 4,  role: "अध्यापिका/व्याख्याता", name: "sunita meena",             photo: "1000023001.jpg" },
+      { id: 5,  role: "अध्यापिका/व्याख्याता", name: "vimla seni",               photo: "1000023016.jpg" },
+      { id: 6,  role: "अध्यापक",             name: "deep sharma",              photo: "1000023037.jpg" },
+      { id: 7,  role: "अध्यापक",             name: "bhajan lal",               photo: "1000023026.jpg" },
+      { id: 8,  role: "अध्यापक",             name: "kamlesh suthar",           photo: "1000023025.jpg" },
+      { id: 9,  role: "अध्यापक",             name: "pawan solanki",            photo: "1000023036.jpg" },
+      { id: 10, role: "वरिष्ठ अध्यापक",      name: "balram sir",               photo: "1000023021.jpg" },
+      { id: 11, role: "पंचायत शिक्षक",       name: "sulochana Godara",         photo: "1000022770.jpg" },
+      { id: 12, role: "अध्यापक",             name: "salochana",                photo: "1000023003.jpg" },
+      { id: 13, role: "अध्यापिका",           name: "suman",                    photo: "1000023035.jpg" },
+      { id: 14, role: "अध्यापक",             name: "rewantram",                photo: "1000023024.jpg" },
+      { id: 15, role: "LDC",                 name: "sunita",                   photo: "1000023033.jpg" },
+      { id: 16, role: "UDC",                 name: "sardul",                   photo: "1000023023.jpg" },
+      { id: 17, role: "सहायक",               name: "BHURARAM",                 photo: "1000023027.jpg" },
+      { id: 18, role: "वि० सहायक",           name: "baljinder singh",          photo: "1000023020.jpg" }
+    ];
+
+    (function renderStaticStaff() {
+      const grid = document.getElementById("staffGrid");
+      const countEl = document.getElementById("staffCount");
+
+      if (!grid) return;
+      if (countEl) {
+        countEl.textContent = `कुल सदस्य: ${STAFF_DATA.length}`;
+      }
+
+      grid.innerHTML = STAFF_DATA.map((member) => {
+        const safeName = String(member.name || "").replace(/"/g, "&quot;");
+        const safeRole = String(member.role || "").replace(/"/g, "&quot;");
+        const safePhoto = String(member.photo || "").replace(/"/g, "&quot;");
+
+        return `
+          <article class="staff-card">
+            <div class="photo-box">
+              <img
+                src="${safePhoto}"
+                alt="${safeName} - ${safeRole}"
+                loading="lazy"
+                onerror="this.outerHTML='<div class=\\'photo-fallback\\'>फ़ोटो फ़ाइल: ${safePhoto}</div>';"
+              />
+            </div>
+            <div class="card-body">
+              <span class="staff-num">सदस्य #${member.id}</span>
+              <h3 class="staff-name">${member.name}</h3>
+              <p class="staff-role">${member.role}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
